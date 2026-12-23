@@ -149,3 +149,6 @@ All results are stored in `and_result`, `or_result`, `xor_result` and `not_resul
 
 ## G. Reflection
 
+In this assignment I learned that a 64-bit register is made of smaller parts, and that writing to a part can affect the whole register. Changing `AL` or `AX` leaves the rest of `RAX` untouched, but writing to `EAX` clears the upper 32 bits. Addressing modes showed me how the CPU reaches data in memory: the formula `base + index * scale + displacement` lets me walk through an array, and the scale is 8 because each 64-bit number takes 8 bytes. Flags are important because they remember what happened in the last operation, so the program can react to a zero result, a borrow or an overflow. Bitwise operations work on single bits, so they are useful for masks and for checking or flipping parts of a value.
+
+The main challenge was inspecting results in SASM. It shows only full 64-bit registers, so I copied `AL`, `AH`, `AX` and `EAX` into other registers to see them. Flags were also tricky because the next instruction changes them, so I put breakpoints right after each operation and saved `RFLAGS` with `pushfq`.
