@@ -4,10 +4,18 @@ section .data
     value_c   dq 500
     byte_data db 0x3A
     word_data dw 0x1234
+
+    ; Addressing modes
     numbers   dq 10, 20, 30, 40, 50
+
+    ; Bitwise operations
+    bit_a     db 0x3C
+    bit_b     db 0x0F
 
 section .bss
     rax_final       resq 1
+
+    ; Addressing modes
     direct_result   resq 1
     indirect_result resq 1
     indexed_result  resq 1
@@ -16,12 +24,24 @@ section .bss
     elem4_result    resq 1
     combined_result resq 1
 
+    ; Flags
+    flags_zero      resq 1
+    flags_borrow    resq 1
+    flags_overflow  resq 1
+
+    ; Bitwise operations
+    and_result      resb 1
+    or_result       resb 1
+    xor_result      resb 1
+    not_result      resb 1
+
 section .text
 global main
 
 main:
     mov rbp, rsp
-    
+
+    ; Part 1
     mov rax, [value_a]
     mov rbx, [value_b]
     mov rcx, [value_c]
@@ -39,6 +59,8 @@ main:
     mov eax, 0xAABBCCDD
 
     mov [rax_final], rax
+
+    ; Part 2
     mov rax, rbx
     mov rcx, 100
     mov rdx, 0x1234
@@ -65,6 +87,39 @@ main:
     mov rcx, 2
     mov rax, [rbx + rcx*8 + 8]
     mov [combined_result], rax
+
+    ; Part 3
+    mov rax, 25
+    sub rax, 25
+    pushfq
+    pop qword [flags_zero]
+
+    mov ax, 3
+    sub ax, 5
+    pushfq
+    pop qword [flags_borrow]
+
+    mov al, 127
+    add al, 1
+    pushfq
+    pop qword [flags_overflow]
+
+    ; Part 4
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [and_result], al
+
+    mov al, [bit_a]
+    or  al, [bit_b]
+    mov [or_result], al
+
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [xor_result], al
+
+    mov al, [bit_a]
+    not al
+    mov [not_result], al
 
     xor rax, rax
     ret
