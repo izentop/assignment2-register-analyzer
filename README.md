@@ -53,10 +53,6 @@ Writing to `AL` or `AX` changes only that part of `RAX`. Writing to `EAX` also c
 
 *Fig. 3. After `mov ax, 0x1122`. Only the lowest 16 bits changed.*
 
-![RAX after EAX](docs/screenshots/rax_after_eax.png)
-
-*Fig. 4. After `mov eax, 0xAABBCCDD`. The upper 32 bits became zero.*
-
 ### Special-purpose registers
 
 | Register | Purpose |
@@ -138,7 +134,7 @@ All results are stored in `and_result`, `or_result`, `xor_result` and `not_resul
 
 ![Program exit](docs/screenshots/exit.png)
 
-*Fig. 5. Debugger state at program exit: registers, and memory with the addressing results (10, 10, 30, 20, 30, 50, 40), the saved flags (`0x246`, `0x293`, `0xA92`) and the bitwise results (`0x0C`, `0x3F`, `0x33`, `0xC3`).*
+*Fig. 4. Debugger state at program exit: registers, and memory with the addressing results (10, 10, 30, 20, 30, 50, 40), the saved flags (`0x246`, `0x293`, `0xA92`) and the bitwise results (`0x0C`, `0x3F`, `0x33`, `0xC3`).*
 
 ## F. Instructions to Compile and Run
 
